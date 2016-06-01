@@ -2,8 +2,8 @@
 
 For example, the following code limits access to the AccountController to any authenticated user.
 
-```cs
-[Authorize]
+```c#
+[ResourceAuthorize]
 public class AccountController : Controller
 {
     public ActionResult Login()
