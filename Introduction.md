@@ -8,3 +8,6 @@ Owin-Authorization provides simple declarative role and a richer policy based mo
 
 ###Namespaces###
 The authorization attribute is part of the Microsoft Owin namespace, specifically you must add `using Microsoft.Owin.Security.Authorization;`
+
+###Notes###
+Authorization is controlled through the `ResourceAuthorize` attribute and its various parameters.  The `ResourceAuthorize` attribute works the same way for both web api controllers and MVC controllers.  For consistency, examples will use MVC controllers unless otherwise specified.
