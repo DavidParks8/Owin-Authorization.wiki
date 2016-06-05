@@ -82,7 +82,7 @@ Our minimum age handler might look like this:
 
 In the code above we first look to see if the current user principal has a date of birth claim which has been issued by an Issuer we know and trust. If the claim is missing we can't authorize so we return. If we have a claim, we figure out how old the user is, and if they meet the minimum age passed in by the requirement then authorization has been successful. Once authorization is successful we call `context.Succeed()` passing in the requirement that has been successful as a parameter.
 
-Handlers must be added in the dependencies additional handler collection during configuration, for example;
+Handlers must be added by injecting into the `IAuthorizationService` dependency during configuration, which can most easily be done by using the `DefaultAuthorizationService` class.  For example;
 
 ```c#
  public void ConfigureServices(IServiceCollection services)
@@ -91,12 +91,16 @@ Handlers must be added in the dependencies additional handler collection during 
      {
          options.AddPolicy("Over21", 
                            policy => policy.Requirements.Add(new MinimumAgeRequirement(21)));
-         options.Dependencies.AdditionalHandlers.Add(new MinimumAgeHandler());
+         
+         var policyProvider = new DefaultAuthorizationPolicyProvider(options);
+         var handlers = new IAuthorizationHandler[] {new EmployeeNumber2Handler()};
+         var logger = app.CreateLogger("my logger");
+         options.Dependencies.Service = new DefaultAuthorizationService(policyProvider, handlers, logger);
      });
  }
 ```
 
-Each handler is added to the services collection by using `options.Dependencies.AdditionalHandlers.Add(new YourHandlerClass());` passing in your handler class.
+Each handler is added to the services collection by using `var handlers = new IAuthorizationHandler[] { new YourHandlerClass() };` and passing your `handlers` object to the `DefaultAuthorizationService` constructor.
 
 ###What should a handler return?
 You can see in our handler example that the `Handle()` method has no return value, so how do we indicate success or failure?
