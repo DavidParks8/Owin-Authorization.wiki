@@ -92,15 +92,13 @@ Handlers must be added by injecting into the `IAuthorizationService` dependency 
          options.AddPolicy("Over21", 
                            policy => policy.Requirements.Add(new MinimumAgeRequirement(21)));
          
-         var policyProvider = new DefaultAuthorizationPolicyProvider(options);
          var handlers = new IAuthorizationHandler[] {new EmployeeNumber2Handler()};
-         var logger = app.CreateLogger("my logger");
-         options.Dependencies.Service = new DefaultAuthorizationService(policyProvider, handlers, logger);
+         options.DependenciesFactory = new DefaultAuthorizationDependenciesFactory(handlers);
      });
  }
 ```
 
-Each handler is added to the services collection by using `var handlers = new IAuthorizationHandler[] { new YourHandlerClass() };` and passing your `handlers` object to the `DefaultAuthorizationService` constructor.
+Each handler is added to the services collection by using `var handlers = new IAuthorizationHandler[] { new YourHandlerClass() };` and passing your `handlers` object to the `DefaultAuthorizationDependenciesFactory` constructor.
 
 ###What should a handler return?
 You can see in our handler example that the `Handle()` method has no return value, so how do we indicate success or failure?
