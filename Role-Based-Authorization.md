@@ -1,6 +1,6 @@
 When an identity is created it may belong to one or more roles, for example Tracy may belong to the Administrator and User roles whilst Scott may only belong to the user role. How these roles are created and managed depends on the backing store of the authorization process. Roles are exposed to the developer through the [`IsInRole`](https://msdn.microsoft.com/en-us/library/system.security.claims.claimsprincipal.isinrole(v=vs.110).aspx) function on the [`ClaimsPrincipal`](https://msdn.microsoft.com/en-us/library/system.security.claims.claimsprincipal(v=vs.110).aspx>) class.
 
-###Adding Role Checks
+### Adding Role Checks
 Role based authorization checks are declarative - the developer embeds them within their code, against a controller or an action within a controller, specifying roles which the current user must be a member of to access the requested resource.
 
 For example the following code would limit access to any actions on the Administration controller to users who are a member of the Administrator group.
@@ -66,7 +66,7 @@ public class ControlPanelController : Controller
 }
 ```
 
-###Policy based role checks
+### Policy based role checks
 
 Role requirements can also be expressed using the new Policy syntax, where a developer registers a policy at startup as part of the Authorization service configuration. This normally takes part in `Configure(IAppBuilder app)` in your *Startup.cs* file.
 
