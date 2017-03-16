@@ -31,7 +31,7 @@ Policies are applied using the `ResourceAuthorize` attribute simply by specifyin
   }
 ```
 
-###Requirements
+### Requirements
 An authorization requirement is a collection of data parameters that a policy can use to evaluate the current user principal. In our Minimum Age policy the requirement we have a single parameter, the minimum age. A requirement must implement the `IAuthorizationRequirement` interface. A parameterized minimum age requirement might be implemented as follows;
 
 ```c#
@@ -47,7 +47,7 @@ An authorization requirement is a collection of data parameters that a policy ca
 ```
 A requirement doesn't have to have data or properties.
 
-###Authorization Handlers
+### Authorization Handlers
 An authorization handler is responsible for evaluating any properties of a requirement and evaluate them against a provided `AuthorizationContext` to determine if authorization is allowed. A requirement can have multiple handlers. Handlers must inherit `AuthorizationHandler<T>` where T is the requirement they handle. 
 
 Our minimum age handler might look like this:
@@ -100,7 +100,7 @@ Handlers must be added by injecting into the `IAuthorizationService` dependency 
 
 Each handler is added to the services collection by using `var handlers = new IAuthorizationHandler[] { new YourHandlerClass() };` and passing your `handlers` object to the `DefaultAuthorizationDependenciesFactory` constructor.
 
-###What should a handler return?
+### What should a handler return?
 You can see in our handler example that the `Handle()` method has no return value, so how do we indicate success or failure?
 
 * A handler indicates success by calling `context.Succeed(IAuthorizationRequirement requirement)`, passing the requirement that has been successfully validated.
@@ -109,7 +109,7 @@ You can see in our handler example that the `Handle()` method has no return valu
  
 Regardless of what you call inside your handler all handlers for a requirement will be called when a policy requires the requirement. This allows requirements to have side effects, such as logging, which will always take place even if `context.Fail()` has been called in another handler.
 
-###Why would I want multiple handlers for a requirement?
+### Why would I want multiple handlers for a requirement?
 In cases where you want evaluation to be on an **OR** basis you implement multiple handlers for a single requirement. For example, Microsoft has doors which only open with key cards. If you leave your key card at home the receptionist prints a temporary sticker and opens the door for you. In this scenario you'd have a single requirement, *EnterBuilding*, but multiple handlers, each one examining a single requirement. 
 
 ```c#
