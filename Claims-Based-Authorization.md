@@ -2,7 +2,7 @@ When an identity is created it may be assigned one or more claims issued by a tr
 
 An identity can contain multiple claims with multiple values and can contain multiple claims of the same type.
 
-###Adding Claims Checks
+### Adding Claims Checks
 
 Claim based authorization checks are declarative - the developer embeds them within their code, against a controller or an action within a controller, specifying claims which the current user must possess, and optionally the value the claim must hold to access the requested resource. Claims requirements are policy based, the developer must build and register a policy expressing the claims requirements.
 
@@ -70,7 +70,7 @@ public void Configure(IAppBuilder app)
     }
 }
 ```
-###Multiple Policy Evaluation
+### Multiple Policy Evaluation
 
 If you apply multiple policies to a controller or action then all policies must pass before access is granted. For example;
 
