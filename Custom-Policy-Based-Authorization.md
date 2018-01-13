@@ -48,14 +48,14 @@ An authorization requirement is a collection of data parameters that a policy ca
 A requirement doesn't have to have data or properties.
 
 ### Authorization Handlers
-An authorization handler is responsible for evaluating any properties of a requirement and evaluate them against a provided `AuthorizationContext` to determine if authorization is allowed. A requirement can have multiple handlers. Handlers must inherit `AuthorizationHandler<T>` where T is the requirement they handle. 
+An authorization handler is responsible for evaluating any properties of a requirement and evaluate them against a provided `AuthorizationHandlerContext` to determine if authorization is allowed. A requirement can have multiple handlers. Handlers must inherit `AuthorizationHandler<T>` where T is the requirement they handle. 
 
 Our minimum age handler might look like this:
 
 ```c#
  public class MinimumAgeHandler : AuthorizationHandler<MinimumAgeRequirement>
  {
-     protected override void Handle(AuthorizationContext context, MinimumAgeRequirement requirement)
+     protected override Task HandleRequirementAsync(AuthorizationHandlerContext context, MinimumAgeRequirement requirement)
      {
          if (!context.User.HasClaim(c => c.Type == ClaimTypes.DateOfBirth 
 	         && c.Issuer == "https://contoso.com"))
@@ -76,6 +76,8 @@ Our minimum age handler might look like this:
          {
              context.Succeed(requirement);
          }
+
+         return Task.CompletedTask;
      }
  }
 ```
@@ -119,19 +121,21 @@ In cases where you want evaluation to be on an **OR** basis you implement multip
 
  public class BadgeEntryHandler : AuthorizationHandler<EnterBuildingRequirement>
  {
-     protected override void Handle(AuthorizationContext context, EnterBuildingRequirement requirement)
+     protected override Task HandleRequirementAsync(AuthorizationHandlerContext context, EnterBuildingRequirement requirement)
      {
          if (context.User.HasClaim(c => c.Type == ClaimTypes.BadgeId && 
                                         c.Issuer == "http://microsoftsecurity"))
          {
              context.Succeed(requirement);
          }
+
+         return Task.CompletedTask;
      }
  }
 
  public class HasTemporaryStickerHandler : AuthorizationHandler<EnterBuildingRequirement>
  {
-     protected override void Handle(AuthorizationContext context, EnterBuildingRequirement requirement)
+     protected override Task HandleRequirementAsync(AuthorizationHandlerContext context, EnterBuildingRequirement requirement)
      {
          if (context.User.HasClaim(c => c.Type == ClaimTypes.TemporaryBadgeId && 
                                         c.Issuer == "http://microsoftsecurity"))
@@ -139,6 +143,8 @@ In cases where you want evaluation to be on an **OR** basis you implement multip
              // We'd also check the expiration date on the sticker.
              context.Succeed(requirement);
          }
+
+         return Task.CompletedTask;
      }
  }
 ```
